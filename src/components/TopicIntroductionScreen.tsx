@@ -151,7 +151,7 @@ export default function TopicIntroductionScreen({ onBack, onClose, onNext, initi
           {step === 'select' && (
             <motion.div
               key="select"
-              className="absolute inset-0 overflow-y-auto"
+              className="absolute inset-0 overflow-y-auto no-scrollbar"
             >
               <div className="px-4 pb-4 pt-3">
                 <h1 className="text-[32px] font-medium leading-[32px] tracking-[-0.01em] text-black">
