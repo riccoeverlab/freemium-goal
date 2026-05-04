@@ -9,15 +9,23 @@ import imgStress from '../assets/goals/stress.png'
 
 const GOALS: Array<{
   id: string; src: string; title: string; subtitle: string
-  top: number; left: number; reason?: string
+  top?: number; left?: number; reason?: string
 }> = [
-  { id: 'goal-energy', src: imgEnergy, title: 'More energy',      subtitle: 'Feel less fatigued through the day',   top: 200, left: 100, reason: 'Because you feel tired' },
-  { id: 'goal-sleep',  src: imgSleep,  title: 'Better sleep',     subtitle: 'Improve sleep quality and recovery',   top: 320, left: 240 },
-  { id: 'goal-focus',  src: imgFocus,  title: 'Sharper focus',    subtitle: 'Stay clear and productive longer',     top: 440, left: 60  },
-  { id: 'goal-stress', src: imgStress, title: 'Stress reduction', subtitle: 'Manage stress and feel more balanced', top: 540, left: 200 },
+  // Featured goals — float in step 2, share layoutId with their list slot
+  { id: 'goal-energy',   src: imgEnergy, title: 'More energy',      subtitle: 'Feel less fatigued through the day',   top: 200, left: 100, reason: 'Because you’ve been tired' },
+  { id: 'goal-sleep',    src: imgSleep,  title: 'Better sleep',     subtitle: 'Improve sleep quality and recovery',   top: 320, left: 240 },
+  { id: 'goal-focus',    src: imgFocus,  title: 'Sharper focus',    subtitle: 'Stay clear and productive longer',     top: 440, left: 60  },
+  { id: 'goal-stress',   src: imgStress, title: 'Stress reduction', subtitle: 'Manage stress and feel more balanced', top: 540, left: 200 },
+  // Extra goals — only render in the list (scroll to reveal)
+  { id: 'goal-weight',   src: imgEnergy, title: 'Healthy weight',   subtitle: 'Reach and maintain a balanced weight' },
+  { id: 'goal-strength', src: imgFocus,  title: 'Build strength',   subtitle: 'Feel stronger in your daily life' },
+  { id: 'goal-move',     src: imgStress, title: 'Move more',        subtitle: 'Add more activity into your week' },
+  { id: 'goal-nutrition',src: imgSleep,  title: 'Eat better',       subtitle: 'Make more nourishing food choices' },
+  { id: 'goal-alcohol',  src: imgFocus,  title: 'Cut back on alcohol', subtitle: 'Drink less and feel the difference' },
+  { id: 'goal-mindful',  src: imgEnergy, title: 'Be more mindful',  subtitle: 'Build small daily moments of calm' },
 ]
 
-const words1 = ['Thanks', 'for', 'sharing', 'all', 'that,', 'Julien']
+const words1 = ['Thanks', 'for', 'sharing', 'all', 'that,', 'Anshul']
 const words2 = ['We’ve', 'put', 'together', 'a', 'few', 'suggestions', 'just', 'for', 'you']
 
 const FLOAT = [
@@ -158,10 +166,10 @@ export default function TopicIntroductionScreen({ onBack, onClose, onNext, initi
                   ))}
                 </h1>
                 <motion.p
-                  className="mt-3 text-[16px] leading-[20px] text-black/56"
+                  className="mt-3 text-[16px] leading-[20px] text-black/45"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ duration: 0.7, delay: 0.85, ease: TITLE_EASE }}
+                  transition={{ duration: 0.9, delay: 1.7, ease: TITLE_ENTRY_EASE }}
                 >Pick up to {MAX_GOALS} goals</motion.p>
               </div>
 
@@ -256,7 +264,7 @@ export default function TopicIntroductionScreen({ onBack, onClose, onNext, initi
 
         {/* ── Floating avatars (hand-picked only) ───────────── */}
         <AnimatePresence>
-          {step === 'hand-picked' && GOALS.map(({ id, src, top, left }, i) => (
+          {step === 'hand-picked' && GOALS.filter(g => g.top != null && g.left != null).map(({ id, src, top, left }, i) => (
             <motion.div
               key={id}
               className="absolute pointer-events-none"
