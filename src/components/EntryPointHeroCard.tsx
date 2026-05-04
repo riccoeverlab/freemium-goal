@@ -106,7 +106,6 @@ function HeartRateChart() {
     { height: 43, day: 'S', active: true },
     { height: 49, day: 'S', active: true },
   ]
-  const maxH = 64
 
   return (
     <div
