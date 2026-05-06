@@ -69,13 +69,13 @@ export default function TopicIntroductionScreen({ onBack, onClose, onNext, initi
     setStep(initialStep)
     setButtonReady(false)
     setSelected(new Set())
-    if (initialStep === 'based-on') {
-      const t = setTimeout(() => setStep('hand-picked'), AUTO_ADVANCE)
-      return () => clearTimeout(t)
-    }
   }, [initialStep])
 
   useEffect(() => {
+    if (step === 'based-on') {
+      const t = setTimeout(() => setStep('hand-picked'), AUTO_ADVANCE)
+      return () => clearTimeout(t)
+    }
     if (step === 'hand-picked') {
       const t = setTimeout(() => setStep('select'), AUTO_SELECT)
       return () => clearTimeout(t)
