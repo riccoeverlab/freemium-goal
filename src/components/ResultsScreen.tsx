@@ -12,7 +12,6 @@ const TITLE_EXIT_STAGGER        = 0.045
 const TITLE_EXIT_WORD_DURATION  = 0.55
 
 // Dot-grid timing — slowed for a calm, considered reveal
-const FILL_DURATION         = 1.6
 const COUNT_TICK_DURATION   = 3.0   // slightly faster — still smooth, less sluggish
 const DOT_INTRO_STAGGER     = 0.045
 const DOT_INTRO_DURATION    = 1.1
@@ -21,7 +20,6 @@ const DOT_INTRO_DURATION    = 1.1
 // 18 × 0.12 + 0.84 = 3.0 s = COUNT_TICK_DURATION.
 const DOT_FILL_STAGGER      = 0.12
 const DOT_FILL_DURATION     = 0.84
-const COLOR_FILL_HEAD_DELAY = 0.7
 const GRID_INTRO_DELAY      = 1.1     // dots start a bit earlier so the visual feels lively
 const TITLE_TO_GRID_DELAY   = 1.7     // count + colour-fill still wait for the title to fully land
 
