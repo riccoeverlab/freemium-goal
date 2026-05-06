@@ -8,6 +8,6 @@ import { DialRoot } from 'dialkit'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
-    <DialRoot position="bottom-right" />
+    <DialRoot position="bottom-right" productionEnabled />
   </StrictMode>,
 )
